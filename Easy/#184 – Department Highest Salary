@@ -1,0 +1,11 @@
+with cte as(
+select e.name as Employee ,e.salary,d.name as Department,
+max(e.salary) over(partition by departmentId) as max_salary
+from Employee e
+left join Department d
+on e.departmentId=d.id
+ )
+ select Department,Employee,salary 
+ from cte
+ where salary=max_salary;
+ 
